@@ -10,6 +10,9 @@ CXXFLAGS_append = " \
     -std=c++11 \
 "
 
+
+CFLAGS_append_aarch64_kirkstone = " -Wno-error=array-bounds "
+
 SRC_URI_append = " \
     file://ccsp_vendor.h \
     file://wifiinitialized.service \
