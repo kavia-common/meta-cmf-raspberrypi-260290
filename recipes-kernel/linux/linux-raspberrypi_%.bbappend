@@ -71,3 +71,8 @@ PROVIDES += "kernel-autoconf"
 FILES_kernel-autoconf = "${includedir}/autoconf.h"
 
 KBUILD_DEFCONFIG_raspberrypi4-ext ?= "bcm2711_defconfig"
+
+KERNEL_DEVICETREE_remove_broadband_kirkstone = " \
+               overlays/vc4-fkms-v3d-pi4.dtbo \
+               overlays/wm8960-soundcard.dtbo \
+"
