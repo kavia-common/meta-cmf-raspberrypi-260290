@@ -25,3 +25,5 @@ EXTRA_OECONF_remove_kirkstone  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm
 
 LDFLAGS_append = " -lpthread -lcrypto"
 LDFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'dunfell', ' -lsafec-3.5.1',' -lsafec',d)}"
+
+CFLAGS_append = " -DFEATURE_SUPPORT_RDKLOG"
