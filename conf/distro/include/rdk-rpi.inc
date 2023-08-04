@@ -176,3 +176,6 @@ DISTRO_FEATURES_append_hybrid = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_append_client = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_remove_raspberrypi3 = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_remove_raspberrypi3 = " ripple2.0"
+
+#Disable VC4GRAPHICS for broadband builds
+DISABLE_VC4GRAPHICS_broadband = "1"
