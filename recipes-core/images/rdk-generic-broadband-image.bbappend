@@ -23,4 +23,17 @@ remove_unused_file() {
 }
 
 ROOTFS_POSTPROCESS_COMMAND_append = "remove_unused_file; "
+
+
+ROOTFS_POSTPROCESS_COMMAND_append = "add_busybox_fixes; "
+
+add_busybox_fixes() {
+                if [  -d ${IMAGE_ROOTFS}/bin ]; then
+			cd  ${IMAGE_ROOTFS}/bin
+                        rm ${IMAGE_ROOTFS}/bin/ps
+			ln -sf  /bin/busybox.nosuid  ps
+			cd -
+                fi
+}
+
 # ----------------------------------------------------------------------------
