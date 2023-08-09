@@ -36,4 +36,8 @@ add_busybox_fixes() {
                 fi
 }
 
+KERNEL_DEVICETREE_remove_kirkstone = " \
+               overlays/vc4-fkms-v3d-pi4.dtbo \
+               overlays/wm8960-soundcard.dtbo \
+"
 # ----------------------------------------------------------------------------
