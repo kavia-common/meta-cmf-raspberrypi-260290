@@ -24,9 +24,12 @@ SRC_URI +="${@bb.utils.contains('DISTRO_FEATURES', 'webconfig_bin', 'file://argu
 do_rpi_patches () {
     cd ${S}
     if [ ! -e rpi_patch_applied ]; then
+       bbnote "\n Patching argument_type_error.patch"
        patch -p1 < ${WORKDIR}/argument_type_error.patch || echo "ERROR or Patch already applied"
-       bbnote "Patching handle_mesh-rename-opensync.patch" 
+
+       bbnote "\n Patching handle_mesh-rename-opensync.patch"
        patch  -p1 < ${WORKDIR}/handle_mesh-rename-opensync.patch ${S}/scripts/handle_mesh
+
        touch rpi_patch_applied
     fi
 }
