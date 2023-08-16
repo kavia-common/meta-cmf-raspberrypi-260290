@@ -17,11 +17,8 @@ CFLAGS_append += "${@bb.utils.contains('DISTRO_FEATURES', 'rdkb_wan_manager', ' 
 CFLAGS_append += "${@bb.utils.contains('DISTRO_FEATURES', 'meshwifi', ' -DENABLE_FEATURE_MESHWIFI ', '', d)}"	   
 CFLAGS_append_aarch64 = " -D_64BIT_ARCH_SUPPORT_ "
 
-EXTRA_OECONF_append  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm"
-
 DEPENDS += "breakpad-wrapper"
 LDFLAGS += "-lbreakpadwrapper"
-EXTRA_OECONF_remove_kirkstone  = " --with-ccsp-platform=bcm --with-ccsp-arch=arm"
 
 LDFLAGS_append = " -lpthread -lcrypto"
 LDFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'dunfell', ' -lsafec-3.5.1',' -lsafec',d)}"
