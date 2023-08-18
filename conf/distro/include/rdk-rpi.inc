@@ -85,7 +85,7 @@ DISTRO_FEATURES_append = " enable-fog"
 # Enable Storage Manager support for FOG
 DISTRO_FEATURES_append = " storage_sdc"
 
-HOSTTOOLS += " python python2.7"
+HOSTTOOLS += " python"
 
 # globally disables this feature (for all images supported)
 IMAGE_FEATURES_remove = "read-only-rootfs"
