@@ -3,7 +3,6 @@ BBMASK .= "|meta-rdk/recipes-support/base64"
 BBMASK .= "|meta-rdk/recipes-common/rdkversion/"
 BBMASK .= "|meta-cmf/recipes-common/rdkversion/"
 
-BBMASK .= "|meta-rdk/recipes-common/sys_mon_tools/cpuprocanalyzer_git.bb"
 BBMASK .= "|meta-cmf/recipes-common/sys_mon_tools/cpuprocanalyzer_git.bbappend"
 
 BBMASK .= "|meta-cmf-raspberrypi/meta-rdk/recipes-connectivity/bluetooth/"
