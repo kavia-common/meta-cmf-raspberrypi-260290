@@ -1,33 +1,35 @@
-From: pnandyala <pavan.nandyala@lnttechservices.com>
-Subject: TS-16 : For a single IR key press, double action takes place
+From 43b970fdc6177dad255d757f22d464c7b50164e5 Mon Sep 17 00:00:00 2001
+From: Simon Chung <simon.chung@rdkcentral.com>
+Date: Sat, 9 Sep 2023 18:10:08 +0100
+Subject: [PATCH] xfinity-and-exit-keymap
 
-Reason for change: Need to add this change to support xfinity and
-exit keycodes in rpi platform
-Test Procedure: Keys should be handled by irmgr
-Risks: none
-
-Source: RDK-Community
+Change-Id: I5c89e6e1dd0ab75483f95816d3397642dd483b73
 ---
+ hal/include/comcastIrKeyCodes.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff -Naur git/hal/include/comcastIrKeyCodes.h git-new/hal/include/comcastIrKeyCodes.h
---- git/hal/include/comcastIrKeyCodes.h	2019-09-06 15:05:01.493392186 +0000
-+++ git-new/hal/include/comcastIrKeyCodes.h	2019-09-06 15:07:00.286269790 +0000
-@@ -104,7 +104,7 @@
- #define KED_ARROWRIGHT	  	0x00000084UL
- #define KED_SELECT		    0x00000085UL
- #define KED_ENTER		    0x00000086UL
--#define KED_EXIT	  	    0x00000087UL
-+#define KED_EXIT	  	    0x0013002aUL
- #define KED_CHANNELUP	  	0x00000088UL
- #define KED_CHANNELDOWN	  	0x00000089UL
- #define KED_VOLUMEUP	  	0x0000008AUL
-@@ -151,7 +151,7 @@
- #define KED_TVPOWER		    0x000000C1UL	// Alt remote
- #define KED_PREVIOUS		0x000000C3UL	// Alt remote
- #define KED_NEXT		    0x000000C4UL	// Alt remote
--#define KED_MENU       		0x000000C0UL	// Alt remote
-+#define KED_MENU       		0x001d0020UL	// Alt remote
- #define KED_INPUTKEY		0x000000D0UL	//
- #define KED_LIVE		    0x000000D1UL	//
- #define KED_MYDVR		    0x000000D2UL	//
+diff --git a/hal/include/comcastIrKeyCodes.h b/hal/include/comcastIrKeyCodes.h
+index 664300e..8eb5fec 100755
+--- a/hal/include/comcastIrKeyCodes.h
++++ b/hal/include/comcastIrKeyCodes.h
+@@ -220,7 +220,7 @@ extern "C" {
+ ///< Represents the key for enter. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+ #define KED_ENTER		                         0x00000086UL
+ ///< Represents the key for exit. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+-#define KED_EXIT	  	                         0x00000087UL
++#define KED_EXIT	  	                         0x0013002aUL
+ ///< Represents the key for channel up. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+ #define KED_CHANNELUP	  	                   0x00000088UL
+ ///< Represents the key for channel down. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+@@ -312,7 +312,7 @@ extern "C" {
+ ///< Represents the key for next (alternate remote). @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+ #define KED_NEXT		                         0x000000C4UL
+ ///< Represents the key for menu (alternate remote). @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+-#define KED_MENU       		                   0x000000C0UL
++#define KED_MENU       		                   0x001d0020UL
+ ///< Represents the key for input key. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+ #define KED_INPUTKEY		                      0x000000D0UL
+ ///< Represents the key for live. @todo : All the definitions should be prefixed with IR_. Will do it in the next phase
+-- 
+2.37.2
 
