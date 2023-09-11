@@ -11,3 +11,7 @@ RDEPENDS_packagegroup-rdk-ccsp-broadband_append = "\
 
 # Set the gwprov app for RPi
 GWPROVAPP = "${@bb.utils.contains('DISTRO_FEATURES','rdkb_wan_manager','','ccsp-gwprovapp-ethwan',d)}"
+
+RDEPENDS_packagegroup-rdk-ccsp-broadband_append = "\
+    ${@bb.utils.contains("DISTRO_FEATURES", "rdkb_cellular_manager_mm", "rdk-cellularmanager-mm", "", d)} \
+"
