@@ -1,12 +1,20 @@
 SUMMARY = "Firmware for mt76 USB wifi module"
-LICENSE = "Proprietary"
+LICENSE = "Proprietary & ISC & GPLv2"
 COMMENT = "Proprietary license allows the use of the firmware with conditions as in the license file at LIC_FILES_CHKSUM"
 LIC_FILES_CHKSUM = "file://firmware/LICENSE;md5=1bff2e28f0929e483370a43d4d8b6f8e"
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
-SRC_URI = "git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https"
-SRC_URI += " file://mt76_makefile_change.patch"
+SRC_URI = " \
+          git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
+          file://mt76_makefile_change.patch \ 
+          "
+SRC_URI_remove_aarch64 = " \
+          git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
+          file://mt76_makefile_change.patch \
+          "
+SRC_URI_append_aarch64 = " git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https"
+SRC_URI_append_aarch64 = " file://mt76_compilation_errors_fix_5_10_52.patch"
 SRC_URI += " file://add_support_for_extra_interface.patch"
 SRCREV = "${AUTOREV}"
 
