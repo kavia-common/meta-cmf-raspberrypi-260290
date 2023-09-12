@@ -18,4 +18,5 @@ RDEPENDS_packagegroup-rdk-oss-broadband_append = " \
     zilker-sdk \
 "
 
+RDEPENDS_packagegroup-rdk-oss-broadband_append_dunfell = " mt76"
 RDEPENDS_packagegroup-rdk-oss-broadband_remove_aarch64 = "alljoyn"
