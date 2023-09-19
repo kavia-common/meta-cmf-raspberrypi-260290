@@ -57,6 +57,8 @@ IMAGE_INSTALL += " \
    dropbear \
    mt76 \
    crda \
+   dnsmasq \
+   ntp \
 "
 
 SYSTEMD_TOOLS = "systemd-analyze systemd-bootchart"
