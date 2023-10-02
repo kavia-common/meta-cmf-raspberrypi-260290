@@ -174,6 +174,9 @@ DISTRO_FEATURES_append_broadband = " WanManagerUnificationEnable"
 # CpuPROCAnalyzer Support for broadband
 DISTRO_FEATURES_append_broadband = " CPUPROCANALYZER_BROADBAND"
 
+# RDKB-50999: WebConfig blob handler
+DISTRO_FEATURES_append_broadband = " lld_support"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack
