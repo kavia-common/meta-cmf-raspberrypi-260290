@@ -5,8 +5,10 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/ccsp-wifi-agent:${THISDIR}/files:"
 DEPENDS_remove = " opensync-2.4.1"
 DEPENDS_append = " opensync"
 
-CFLAGS_append = " -DWIFI_HAL_VERSION_3 -Wno-error  -D_PLATFORM_RASPBERRYPI_ "
+CFLAGS_append = " -DWIFI_HAL_VERSION_3 -Wno-unused-function -D_PLATFORM_RASPBERRYPI_ "
 LDFLAGS_append = " -ldl"
+CFLAGS_remove = " -Wno-mismatched-dealloc -Wno-enum-conversion "
+CFLAGS_append_aarch64 = " -Wno-error "
 
 SRC_URI += " \
     file://checkwifi.sh \
