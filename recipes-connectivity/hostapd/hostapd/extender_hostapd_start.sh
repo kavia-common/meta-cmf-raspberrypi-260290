@@ -25,23 +25,23 @@ echo "5GHz   Radio MAC: $WIFI1_MAC"
 
 #Set bssid for wifi0
 sed -i "/^interface=/c\interface=wifi0" /nvram/hostapd0.conf
-NEW_MAC=$(echo 0x$WIFI0_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+2, $2, $3, $4 ,$5, $6}')
+NEW_MAC=$(echo 0x$WIFI0_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+6, $2, $3, $4 ,$5, $6}')
 sed -i "/^bssid=/c\bssid=$NEW_MAC" /nvram/hostapd0.conf
 
 #Set bssid for wifi1
 sed -i "/^interface=/c\interface=wifi1" /nvram/hostapd1.conf
-NEW_MAC=$(echo 0x$WIFI1_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+2, $2, $3, $4 ,$5, $6}')
+NEW_MAC=$(echo 0x$WIFI1_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+6, $2, $3, $4 ,$5, $6}')
 sed -i "/^bssid=/c\bssid=$NEW_MAC" /nvram/hostapd1.conf
 
 
 #Set bssid for wifi2
 sed -i "/^interface=/c\interface=wifi2" /nvram/hostapd2.conf
-NEW_MAC=$(echo 0x$WIFI0_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+4, $2, $3, $4 ,$5, $6}')
+NEW_MAC=$(echo 0x$WIFI0_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+8, $2, $3, $4 ,$5, $6}')
 sed -i "/^bssid=/c\bssid=$NEW_MAC" /nvram/hostapd2.conf
 
 #Set bssid for wifi3
 sed -i "/^interface=/c\interface=wifi3" /nvram/hostapd3.conf
-NEW_MAC=$(echo 0x$WIFI1_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+4, $2, $3, $4 ,$5, $6}')
+NEW_MAC=$(echo 0x$WIFI1_MAC| awk -F: '{printf "%02x:%s:%s:%s:%s:%s", strtonum($1)+8, $2, $3, $4 ,$5, $6}')
 sed -i "/^bssid=/c\bssid=$NEW_MAC" /nvram/hostapd3.conf
 
 /usr/sbin/hostapd -g /var/run/hostapd/global -B -P /var/run/hostapd-global.pid
