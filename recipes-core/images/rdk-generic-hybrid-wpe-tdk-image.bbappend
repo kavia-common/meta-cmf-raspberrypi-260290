@@ -11,7 +11,6 @@ IMAGE_INSTALL_append = " \
    rdkapps \
    parodus \
    tr69hostif \
-   tr69agent \
    tvsettings \
 "
 

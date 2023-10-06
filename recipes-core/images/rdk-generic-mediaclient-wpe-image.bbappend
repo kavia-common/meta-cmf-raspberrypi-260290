@@ -8,7 +8,6 @@ IMAGE_INSTALL_append = " \
    rdkapps \
    parodus \
    tr69hostif \
-   tr69agent \
    alsa-utils \
    alsa-lib \
    tvsettings \
