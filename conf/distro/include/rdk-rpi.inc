@@ -128,6 +128,7 @@ DISTRO_FEATURES_append_broadband = " rdkb_voice_manager_dmltr104_v2"
 DISTRO_FEATURES_append_broadband = " rdkb_xdsl_ppp_manager"
 DISTRO_FEATURES_append_broadband = " fwupgrade_manager"
 DISTRO_FEATURES_append_broadband = " rdkb_inter_device_manager"
+DISTRO_FEATURES_append_broadband = " rdk_ledmanager"
 
 # Fix MeshAgent build errors
 DISTRO_FEATURES_append_broadband = " WanFailOverSupportEnable"
