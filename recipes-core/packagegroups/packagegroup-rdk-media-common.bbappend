@@ -29,6 +29,7 @@ RDEPENDS_packagegroup-rdk-media-common_append = "\
     sys-utils \
     rdk-gstreamer-utils \
     waymetric \
+    memcapture \
 "
 
 RDEPENDS_packagegroup-rdk-media-common_remove_ipclient = " \
