@@ -9,7 +9,6 @@ IMAGE_INSTALL_append = " \
    parodus \
    tr69hostif \
    tvsettings \
-   sysint-conf \
 "
 
 IMAGE_INSTALL_remove = " \
