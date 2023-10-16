@@ -9,7 +9,6 @@ EXTRA_OECMAKE += " \
     -DBUILD_ENABLE_WIFI_MANAGER=ON \
     -DSECAPI_LIB= \
     -DCONTINUEWATCHING_DISABLE_SECAPI=ON \
-    -DBUILD_ENABLE_THERMAL_PROTECTION=ON \
     -DBUILD_FOR_COMMUNITY=ON \
     "
 MONITOR_PLUGIN_ARGS += " \
@@ -34,6 +33,8 @@ CXXFLAGS += "-DENABLE_THERMAL_PROTECTION"
 CXXFLAGS += "-DPLATFORM_BROADCOM_REF"
 
 PACKAGECONFIG_append = " xcast erm"
+PACKAGECONFIG_append = " systemservices_thermalprotection"
+
 PACKAGECONFIG_remove = "controlservice hdmicec remoteactionmapping \
                         securityagent opencdmi datacapture"
 # displayinfo is temporarily not supported for RPi until fixes are being in main branch
