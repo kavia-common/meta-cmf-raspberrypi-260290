@@ -32,6 +32,7 @@ SRC_URI_append_extender = " \
     file://extender_hostapd2.conf \
     file://extender_hostapd3.conf \
     file://disable_pi_wifi.conf \
+    file://make_homeap_primary.sh \
 "
 
 do_install_append() {
@@ -79,6 +80,7 @@ do_install_extender() {
     install -m 644 ${WORKDIR}/disable_pi_wifi.conf ${D}${sysconfdir}/modprobe.d/
     install -m 644 ${WORKDIR}/hostapd.service ${D}${systemd_unitdir}/system/
     install -m 755 ${WORKDIR}/extender_hostapd_start.sh ${D}${prefix}/hostapd/hostapd_init.sh
+    install -m 755 ${WORKDIR}/make_homeap_primary.sh ${D}${prefix}/hostapd/
     exit 0
 }
 
