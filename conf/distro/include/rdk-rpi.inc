@@ -168,6 +168,8 @@ DISTRO_FEATURES_append_broadband = " HOSTAPD_2_10"
 
 # OneWifi feature
 DISTRO_FEATURES_append_broadband = " OneWifi"
+# MacFilter Feature
+DISTRO_FEATURES_append_broadband = " acl_nl_support"
 
 # RDKBDEV-942 RdkGponManager: Modify as per new WAN Manager Design
 DISTRO_FEATURES_append_broadband = " WanManagerUnificationEnable"
