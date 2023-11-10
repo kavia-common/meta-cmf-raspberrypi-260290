@@ -15,7 +15,6 @@ RDEPENDS_packagegroup-rdk-oss-broadband_append = " \
     ethtool \
     ntpstat \
     ${@bb.utils.contains('DISTRO_FEATURES', 'dac', 'speedtest-cli', '', d)} \
-    zilker-sdk \
 "
 
 RDEPENDS_packagegroup-rdk-oss-broadband_append_dunfell = " mt76"
