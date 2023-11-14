@@ -43,6 +43,7 @@ do_install_append_extender () {
 
 FILES_${PN} += "${libdir}/libwpa_client.so"
 FILES_${PN} += "${includedir}/wpa_ctrl.h"
+FILES_${PN} += "lib/rdk"
 
 FILES_${PN}_append_camera = " \
   ${systemd_unitdir}/system/wpa_supplicant.service \
