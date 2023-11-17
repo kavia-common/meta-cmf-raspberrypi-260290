@@ -32,6 +32,7 @@ add_busybox_fixes() {
 			cd  ${IMAGE_ROOTFS}/bin
                         rm ${IMAGE_ROOTFS}/bin/ps
 			ln -sf  /bin/busybox.nosuid  ps
+			ln -sf  /bin/busybox.nosuid  ${IMAGE_ROOTFS}/usr/bin/awk
 			cd -
                 fi
 }
