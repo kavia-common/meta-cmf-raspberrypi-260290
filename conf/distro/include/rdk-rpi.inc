@@ -65,6 +65,9 @@ DISTRO_FEATURES_NATIVE_remove = " harden_dobby"
 DISTRO_FEATURES_append = " rialto"
 DISTRO_FEATURES_append = " rialto_head"
 
+# DISTRO FEATURES to allow building tip of rdkservices-lisa component
+DISTRO_FEATURES_append = " rdkservice_lisa_head"
+
 # Disable Thunder Security
 DISTRO_FEATURES_append = " thunder_security_disable"
 
