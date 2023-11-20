@@ -17,3 +17,4 @@ do_compile_prepend_broadband(){
 	rm -rf src
 	cd -
 }
+FILES_${PN} += "${includedir}/src"
