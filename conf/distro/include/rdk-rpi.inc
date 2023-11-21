@@ -190,6 +190,9 @@ DISTRO_FEATURES_append_broadband = " CPUPROCANALYZER_BROADBAND"
 # RDKB-50999: WebConfig blob handler
 DISTRO_FEATURES_append_broadband = " lld_support"
 
+# RDKB-48800: Install DHCP Manager service file
+DISTRO_FEATURES_append_broadband = " dhcp_manager"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack
