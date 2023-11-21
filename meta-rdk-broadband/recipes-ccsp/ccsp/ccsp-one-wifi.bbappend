@@ -7,7 +7,7 @@ DEPENDS_append = " opensync"
 
 CFLAGS_append = " -DWIFI_HAL_VERSION_3 -Wno-unused-function -D_PLATFORM_RASPBERRYPI_ "
 LDFLAGS_append = " -ldl"
-CFLAGS_remove = " -Wno-mismatched-dealloc -Wno-enum-conversion "
+CFLAGS_remove_dunfell = " -Wno-mismatched-dealloc -Wno-enum-conversion "
 CFLAGS_append_aarch64 = " -Wno-error "
 
 SRC_URI += " \
