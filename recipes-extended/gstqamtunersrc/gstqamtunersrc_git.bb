@@ -27,8 +27,6 @@ EXTRA_OECONF = " ${ENABLE_GST1}"
 
 CFLAGS += " -I${PKG_CONFIG_SYSROOT_DIR}${includedir}/hdhomerun"
 
-CFLAGS += "-DQAM_LIVE_RPI"
-
 LIB_DIRS += "-L${PKG_CONFIG_SYSROOT_DIR}/lib"
 LDFLAGS += "${LIB_DIRS} -lhdhomerun"
 
