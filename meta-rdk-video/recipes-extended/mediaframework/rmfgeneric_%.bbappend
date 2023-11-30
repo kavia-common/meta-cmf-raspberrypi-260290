@@ -6,7 +6,19 @@ SRCREV_FORMAT = "rmfgeneric_rdkemulator"
 
 SRC_URI_append = " \
     ${CMF_GIT_ROOT}/devices/intel-x86-pc/rdkri/mediaframework;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/rdkri;name=rdkemulator \
+    file://0001_remove_check_rf_presence.patch;apply=no \
 "
+addtask rmf_patches after do_unpack do_patch before do_configure
+
+do_rmf_patches() {
+    cd ${S}
+    if [ ! -e patch_applied ]; then
+        bbnote "Patching 0001_remove_check_rf_presence.patch from '${WORKDIR}'"
+        patch -p1 < ${WORKDIR}/0001_remove_check_rf_presence.patch
+        touch patch_applied
+    fi
+}
+
 SRCREV_rdkemulator = "${AUTOREV}"
 
 CFLAGS += "-DRDK_EMULATOR  -DRMF_OSAL_LITTLE_ENDIAN -DDISABLE_XFS -DUSE_OOBMGR -DDISABLE_INBAND_MGR -DQAMSRC_FACTORY -UTEST_WITH_PODMGR -DSNMP_IPC_CLIENT -UIPPV_CLIENT_ENABLED -DUSE_POD_IPC -DUSE_PXYSRVC -UUSE_NEW_MSPOD_DRIVER -UUSE_CDL_SERVICE -UCOMMON_DOWNLOAD"
