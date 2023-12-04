@@ -6,9 +6,11 @@ BBMASK .= "|meta-cmf/recipes-support/libdacjwt/"
 BBMASK .= "|meta-cmf/recipes-support/libkwk-rdk/"
 BBMASK .= "|meta-cmf/recipes-support/libmntfsimg/"
 
+BBMASK .= "|meta-cmf-video/recipes-extended/rdkservices/rdkservice-lisa.bb"
 BBMASK .= "|meta-cmf-video/recipes-extended/rialto/"
 BBMASK .= "|meta-cmf-video/recipes-extended/ripple/"
 BBMASK .= "|meta-cmf-video/recipes-extended/xdial/"
+BBMASK .= "|meta-cmf-video/recipes-graphics/ermgr/"
 BBMASK .= "|meta-cmf-video/recipes-thirdparty/dab-adapter/"
 
 BBMASK .= "|meta-cmf-raspberrypi/meta-rdk/recipes-common/rfc/"
