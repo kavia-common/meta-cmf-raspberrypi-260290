@@ -3,7 +3,7 @@ require ccsp_common_rpi.inc
 FILESEXTRAPATHS_prepend := "${THISDIR}/ccsp-wifi-agent:${THISDIR}/files:"
 
 DEPENDS_remove = " opensync-2.4.1"
-DEPENDS_append = " opensync"
+DEPENDS_append = " opensync mesh-agent "
 
 CFLAGS_append = " -DWIFI_HAL_VERSION_3 -Wno-unused-function -D_PLATFORM_RASPBERRYPI_ "
 LDFLAGS_append = " -ldl"
