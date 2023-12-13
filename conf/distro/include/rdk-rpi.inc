@@ -94,10 +94,10 @@ HOSTTOOLS += " python"
 # globally disables this feature (for all images supported)
 IMAGE_FEATURES_remove = "read-only-rootfs"
 
-# Upgrade wpe-webkit to 2.28
+# Upgrade wpe-webkit to 2.38
 # The WEBBACKENDS will be migrated to meta-rdk when all other platforms have moved to a later version of wpe-webkit, e.g. 2.38
-DISTRO_FEATURES_append = " wpe-2.28"
-WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
+DISTRO_FEATURES_append = " wpe-2.38"
+WEBBACKENDS := "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.38', 'webkitbrowser-plugin', 'rdkbrowser2', d)}"
 
 #Upgrade Gstreamer to 1.18
 DISTRO_FEATURES_append = " gstreamer1_18"
