@@ -6,7 +6,6 @@ SRC_URI_append = " \
 SRCREV_tdkbraspberrypi = "${AUTOREV}"
 do_fetch[vardeps] += "SRCREV_tdkbraspberrypi"
 SRCREV_FORMAT = "tdk_tdkbraspberrypi"
-CPPFLAGS_append_aarch64_kirkstone = " -Wno-error=format-overflow "
 
 do_install_append () {
     install -d ${D}${tdkdir}
