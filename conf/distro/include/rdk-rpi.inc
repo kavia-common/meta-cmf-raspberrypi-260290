@@ -206,3 +206,7 @@ DISTRO_FEATURES_append_hybrid = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_append_client = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_remove_raspberrypi3 = " enable_firebolt_compliance_tdk"
 DISTRO_FEATURES_remove_raspberrypi3 = " ripple2.0"
+
+#REFPLTB-2784 : easymesh controller arch only supports with wifiagent
+MACHINEOVERRIDES_append =. "${@bb.utils.contains('DISTRO_FEATURES', 'OneWifi', ':onewifi', '' ,d)}"
+DISTRO_FEATURES_remove_onewifi = " easymesh-controller"
