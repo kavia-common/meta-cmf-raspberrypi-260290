@@ -133,6 +133,8 @@ DISTRO_FEATURES_append_broadband = " webconfig_bin"
 DISTRO_FEATURES_append_broadband = " rdkb_cellular_manager_mm"
 DISTRO_FEATURES_append_broadband = " cellular_mgr_lite"
 DISTRO_FEATURES_append_broadband = " cellular_libqmi_support"
+#Enable the below DISTRO to enable Hybrid Hal(rndis/modem) for cellular devices
+#DISTRO_FEATURES_append_broadband = " cellular_hybrid_support"
 
 DISTRO_FEATURES_append_broadband = " rdkb_power_manager"
 DISTRO_FEATURES_append_broadband = " rdkb_gpon_manager"

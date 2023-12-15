@@ -7,10 +7,11 @@ SRC_URI_append_dunfell = " file://RPI-resolving-port-triggering-errors.patch"
 SRC_URI_append_kirkstone = " file://kirkstone_resolving-port-triggering-errors.patch"
 
 SRC_URI_append_broadband = " \
-                             file://remove_unused_modules.cfg \
                              file://rdkb.cfg \
                              file://rdkb-acm.cfg \
                              file://netfilter.cfg  \
+                             ${@bb.utils.contains('DISTRO_FEATURES', 'cellular_hybrid_support', ' file://rdkb-usb.cfg', '', d)} \
+                             ${@bb.utils.contains('DISTRO_FEATURES', 'cellular_hybrid_support', ' file://cellular_remove_unused_modules.cfg', 'file://remove_unused_modules.cfg', d)} \
 "
 SRC_URI_append_extender = " file://remove_unused_modules.cfg"
 SRC_URI_append_extender = " \
