@@ -35,6 +35,13 @@ DISTRO_FEATURES_append = " streamfs"
 DISTRO_FEATURES_append = " cobalt-plugin"
 DISTRO_FEATURES_remove_aarch64 = " cobalt-plugin"
 
+# Comcast forcefully enabled the Cobalt + Evergreen build but it causing critical issue in youtube.
+# So, we disabled the Evergreen by adding libcobalt distro.
+# Once the youtube issue resolved will remove this fix.
+DISTRO_FEATURES_append = " libcobalt"
+
+DISTRO_FEATURES_remove = " cobalt-24"
+
 DISTRO_FEATURES_append = " parodus"
 DISTRO_FEATURES_append = " ledmgr"
 DISTRO_FEATURES_append = " build_rne"
