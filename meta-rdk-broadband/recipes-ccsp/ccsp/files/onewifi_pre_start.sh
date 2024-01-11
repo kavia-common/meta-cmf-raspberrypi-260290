@@ -32,7 +32,7 @@ if [ $wifi_driver != "brcmfmac" ] ; then
 else
     wifi_driver_5g=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f2`
 fi
-elif [ $wifi_driver_count == 3 ] || [ $wifi_driver_count == 5 ] ; then
+elif [ $wifi_driver_count == 3 ] || [ $wifi_driver_count == 5 ] ||  [ $wifi_driver_count == 6 ] ; then
 wifi_driver_1=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f1`
 wifi_driver_2=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f2`
 wifi_driver_3=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f3`

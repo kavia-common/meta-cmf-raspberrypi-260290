@@ -5,16 +5,28 @@ LIC_FILES_CHKSUM = "file://firmware/LICENSE;md5=1bff2e28f0929e483370a43d4d8b6f8e
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
-SRC_URI = " \
+#dunfell 32b have kernel 5.4.y 
+SRC_URI_dunfell = " \
           git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
           file://mt76_makefile_change.patch \ 
           "
-SRC_URI_remove_aarch64 = " \
+
+#dunfell 64b have kernel 5.10.y 
+SRC_URI_remove_aarch64_dunfell = " \
           git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
           file://mt76_makefile_change.patch \
           "
-SRC_URI_append_aarch64 = " git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https"
-SRC_URI_append_aarch64 = " file://mt76_compilation_errors_fix_5_10_52.patch"
+SRC_URI_append_aarch64_dunfell = " git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https"
+SRC_URI_append_aarch64_dunfell = " file://mt76_compilation_errors_fix.patch"
+SRC_URI_append_aarch64_dunfell = " file://mt76_dunfell_64b_compilation_errors_fix.patch"
+
+#kirkstone 32b,64b have kernel 5.15.y 
+SRC_URI_append_kirkstone = " \
+          git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https \
+          file://mt76_compilation_errors_fix.patch \
+          "
+
+
 SRC_URI += " file://add_support_for_extra_interface.patch"
 SRCREV = "${AUTOREV}"
 
