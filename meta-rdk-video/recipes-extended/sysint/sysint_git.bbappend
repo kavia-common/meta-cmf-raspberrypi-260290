@@ -222,7 +222,7 @@ do_install_append() {
 
 do_install_append_raspberrypi4() {       
              sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.WPE.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
-             sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Cobalt.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
+      	     sed -i -e '$aDevice.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Cobalt.Enable=true' ${D}${sysconfdir}/rfcdefaults/sysint.ini
 }
 
 SYSTEMD_SERVICE_${PN}_remove = " virtual-moca-iface.service dropbear.service"

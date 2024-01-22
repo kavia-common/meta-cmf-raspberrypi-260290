@@ -70,13 +70,8 @@ DISTRO_FEATURES_append = " wifi"
 DISTRO_FEATURES_append = " bluetooth"
 DISTRO_FEATURES_append = " bluez5"
 
-# Disable lxc-container-generator warnings
-DISTRO_FEATURES_NATIVE_append = " disable-lxcgen-warnings"
 DISTRO_FEATURES_NATIVE_append_kirkstone = " kirkstone"
 DISTRO_FEATURES_NATIVESDK_append_kirkstone = " kirkstone"
-
-# Turn OFF the hardening feature.
-DISTRO_FEATURES_NATIVE_remove = " harden_dobby"
 
 # CMFSUPPORT-897 Rialto recipes in meta-cmf-video
 # RDKCMF-8913 fix rialto recipes to fixed revision by default
@@ -94,12 +89,6 @@ DISTRO_FEATURES_remove = "netflix_cryptanium"
 
 # OCDM CAS support
 DISTRO_FEATURES_append = " external-cas"
-
-# Containerization support
-DISTRO_FEATURES_append = " build_rfc_enabled"
-
-# Turn ON and OFF the hardening feature.
-DISTRO_FEATURES_NATIVE_append=" harden_dobby"
 
 # FOG support
 DISTRO_FEATURES_append = " enable-fog"
