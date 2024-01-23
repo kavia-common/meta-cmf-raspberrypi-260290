@@ -135,7 +135,7 @@ DISTRO_FEATURES_append_broadband = " ipv6"
 DISTRO_FEATURES_append_broadband = " webconfig_bin"
 
 # RDKB-51565,RDKB-50795: [HAL] Cellular Hal Implementation
-DISTRO_FEATURES_append_broadband = " rdkb_cellular_manager"
+DISTRO_FEATURES_append_broadband = " rdkb_cellular_manager_mm"
 DISTRO_FEATURES_append_broadband = " cellular_mgr_lite"
 DISTRO_FEATURES_append_broadband = " cellular_libqmi_support"
 
