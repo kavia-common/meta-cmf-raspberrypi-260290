@@ -22,11 +22,11 @@ LOCAL_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 source $LOCAL_DIR/setup-environment
 
-echo 'Appending DISTRO_FEATURES_remove = " rdkb_cellular_manager" to local.conf'
-echo 'DISTRO_FEATURES_remove = " rdkb_cellular_manager"' >> ${BUILD_DIR}/conf/local.conf
+echo 'Appending DISTRO_FEATURES_remove = " rdkb_cellular_manager_mm" to local.conf'
+echo 'DISTRO_FEATURES_remove = " rdkb_cellular_manager_mm"' >> ${BUILD_DIR}/conf/local.conf
 
-echo 'Appending DISTRO_FEATURES_append = " rdkb_cellular_manager_mm" to local.conf'
-echo 'DISTRO_FEATURES_append = " rdkb_cellular_manager_mm"' >> ${BUILD_DIR}/conf/local.conf
+echo 'Appending DISTRO_FEATURES_append = " rdkb_cellular_manager" to local.conf'
+echo 'DISTRO_FEATURES_append = " rdkb_cellular_manager"' >> ${BUILD_DIR}/conf/local.conf
 
 # Remove OneWifi Distro features to enable ccsp-wifi-agent
 echo 'Appending DISTRO_FEATURES_remove = " OneWifi" to local.conf'
