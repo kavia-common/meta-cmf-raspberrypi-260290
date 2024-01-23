@@ -2,10 +2,14 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 SRC_URI += "file://proc-event.cfg"
 
+SRC_URI += "file://0001-add-support-for-port-triggering.patch"
+SRC_URI += "file://RPI-resolving-port-triggering-errors.patch"
+
 SRC_URI_append_broadband = " \
                              file://remove_unused_modules.cfg \
                              file://rdkb.cfg \
                              file://rdkb-acm.cfg \
+                             file://netfilter.cfg  \
 "
 SRC_URI_append_extender = " file://remove_unused_modules.cfg"
 SRC_URI_append_extender = " \
