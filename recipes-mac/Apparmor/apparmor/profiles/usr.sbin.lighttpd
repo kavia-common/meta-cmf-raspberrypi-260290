@@ -36,4 +36,5 @@ profile lighttpd /usr/sbin/lighttpd flags=(attach_disconnected) {
     /home/root/lxresui/static/moreChannels/ChannelData.json r,
     /home/root/Alexa_SDK/avs-sdk-oobe-screens/** r,
     /home/root/Alexa_SDK/alexa-smart-screen/**  r,
+    /opt/www/refapp2/** r,
 }
