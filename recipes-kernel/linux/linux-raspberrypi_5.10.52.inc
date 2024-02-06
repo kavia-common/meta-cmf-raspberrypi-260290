@@ -7,6 +7,7 @@ SRC_URI = " \
     git://git.yoctoproject.org/yocto-kernel-cache;protocol=https;type=kmeta;name=meta;branch=${LINUX_RPI_KMETA_BRANCH};destsuffix=${KMETA} \
 "
 SRC_URI_remove = "file://rpi-kernel-misc.cfg"
+SRC_URI_remove = "file://default-cpu-governor.cfg"
 
 require recipes-kernel/linux/linux-raspberrypi.inc
 
