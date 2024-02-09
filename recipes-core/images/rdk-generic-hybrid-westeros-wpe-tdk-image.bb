@@ -1,1 +1,0 @@
-rdk-generic-hybrid-wpe-tdk-image.bbappend
