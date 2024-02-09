@@ -1,1 +1,0 @@
-rdk-generic-mediaclient-wpe-tdk-image.bbappend
