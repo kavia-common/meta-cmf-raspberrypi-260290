@@ -12,7 +12,6 @@ IMAGE_INSTALL += " \
         strace \
 	gstqamtunersrc \
 	rdkapps \
-        tvsettings \
 "
 
 IMAGE_INSTALL_remove = " \

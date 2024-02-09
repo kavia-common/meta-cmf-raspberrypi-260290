@@ -8,7 +8,6 @@ IMAGE_INSTALL_append = " \
    rdkapps \
    parodus \
    tr69hostif \
-   tvsettings \
 "
 
 IMAGE_INSTALL_remove = " \

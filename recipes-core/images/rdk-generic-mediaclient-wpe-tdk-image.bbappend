@@ -13,7 +13,6 @@ IMAGE_INSTALL_append = " \
    tr69hostif \
    alsa-utils \
    alsa-lib \
-   tvsettings \
 "
 
 IMAGE_INSTALL_remove = " \
