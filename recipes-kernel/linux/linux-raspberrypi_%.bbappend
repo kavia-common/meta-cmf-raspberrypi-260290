@@ -24,7 +24,7 @@ SRC_URI_append_aarch64_broadband_dunfell = " \
 SRC_URI_append_broadband_kirkstone = "  file://added_mtk_wed_header.patch "
 
 SRC_URI_remove = " file://0001-add-support-for-http-host-headers-cookie-url-netfilt.patch "
-SRC_URI_remove_broadband_kirkstone =  " ${@bb.utils.contains("MACHINE_FEATURES", "vc4graphics", "file://vc4graphics.cfg", "", d)}"
+SRC_URI_remove_broadband =  " ${@bb.utils.contains("MACHINE_FEATURES", "vc4graphics", "file://vc4graphics.cfg", "", d)}"
 
 do_install_append() {
     install -d ${D}${includedir}
