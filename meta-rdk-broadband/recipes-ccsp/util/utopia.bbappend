@@ -130,9 +130,6 @@ do_install_append() {
     #WanManager Feature
     DISTRO_WAN_ENABLED="${@bb.utils.contains('DISTRO_FEATURES','rdkb_wan_manager','true','false',d)}"
     if [ $DISTRO_WAN_ENABLED = 'true' ]; then
-    sed -i '/cron/a \
-\# Creating the dibbler directory for its pid files in \/tmp \ 
-mkdir -p \/tmp\/dibbler ' ${D}${sysconfdir}/utopia/utopia_init.sh
 
     sed -i '/log_capture_path.sh/a \
 mkdir -p \/nvram \
@@ -155,6 +152,10 @@ sysevent set dhcp_server-resync 0 \
 sysevent set ethwan-initialized 1 \
 syscfg set eth_wan_enabled true \
 syscfg commit \
+# Creating the symbolic link of \/etc\/dibbler in \/tmp directory for dibbler-client \
+ln -s \/etc\/dibbler \/tmp \
+#To avoid sigsegv crash with dibbler-client \
+touch \/etc\/dibbler\/radvd.conf \
 echo 1 > \/proc\/sys\/net\/ipv4\/ip_forward ' ${D}${sysconfdir}/utopia/utopia_init.sh
     fi
 
