@@ -65,7 +65,7 @@ DISTRO_FEATURES_append = " vendor_class_id_feature"
 DISTRO_FEATURES_append = " ctrlm_voice_sdk"
 DISTRO_FEATURES_append = " blercudaemon"
 
-DISTRO_FEATURES_remove_ipclient = " blercudaemon"
+#DISTRO_FEATURES_remove_ipclient = " blercudaemon"
 
 DISTRO_FEATURES_append = " wifi"
 DISTRO_FEATURES_append = " bluetooth"
