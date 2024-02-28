@@ -15,6 +15,14 @@ if [ $ETH_INTERFACE == 1 ] ; then
       brctl addif brlan0 eth1
 fi
 
+##################### 5.2GHz support through 88x2bu driver for kirkstone #####################
+wifi_driver_count=`lsmod | grep cfg80211 | grep -v rfkill  | xargs | cut -d ' ' -f3`
+wifi_driver=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f3`
+wifi_driver1=`lsmod | grep cfg80211 | grep -v rfkill | xargs | cut -d ' ' -f4 | cut -d ',' -f1`
+if [ $wifi_driver_count == 3 ] && { [ "$wifi_driver" == "88x2bu" ] || [ "$wifi_driver1" == "88x2bu" ]; } then
+rmmod 8812au
+fi
+
 ##################### wlan0 for private 2.4GHz wifi ##################
 echo "reloading wifi drivers"
 wifi_driver_count=`lsmod | grep cfg80211 | grep -v rfkill  | xargs | cut -d ' ' -f3`
