@@ -6,6 +6,7 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 SRC_URI_append = " \
     file://0001-fix-lan-handler-for-rpi.patch;apply=no \
     file://system_defaults \
+    file://0001-REFPLTB-2733-To-provide-IPv6-feed-to-connected-clien.patch;apply=no \
 "
 
 LDFLAGS_append = " \
@@ -21,6 +22,7 @@ do_rpi_patches() {
     if [ ! -e rpi_patch_applied ]; then
         bbnote "Patching 0001-fix-lan-handler-for-rpi.patch"
         patch -p1 < ${WORKDIR}/0001-fix-lan-handler-for-rpi.patch
+        patch -p1 < ${WORKDIR}/0001-REFPLTB-2733-To-provide-IPv6-feed-to-connected-clien.patch
 
         touch rpi_patch_applied
     fi
