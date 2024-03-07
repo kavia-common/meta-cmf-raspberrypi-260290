@@ -17,5 +17,5 @@ RDEPENDS_packagegroup-rdk-oss-broadband_append = " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'dac', 'speedtest-cli', '', d)} \
 "
 
-RDEPENDS_packagegroup-rdk-oss-broadband_append_dunfell = " mt76"
+RDEPENDS_packagegroup-rdk-oss-broadband_append = " mt76"
 RDEPENDS_packagegroup-rdk-oss-broadband_remove_aarch64 = "alljoyn"
