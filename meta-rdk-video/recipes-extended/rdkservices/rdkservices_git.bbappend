@@ -33,7 +33,7 @@ CXXFLAGS += "-DENABLE_THERMAL_PROTECTION"
 # This flag make work get reboot info APIs in System services
 CXXFLAGS += "-DPLATFORM_BROADCOM_REF"
 
-PACKAGECONFIG_append = " xcast erm"
+PACKAGECONFIG_append = " xcast erm deviceidentification"
 PACKAGECONFIG_append = " systemservices_thermalprotection"
 PACKAGECONFIG_append_hybrid = " mediaenginermf"
 
