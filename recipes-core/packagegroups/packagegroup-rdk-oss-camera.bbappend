@@ -16,6 +16,7 @@ RDEPENDS_packagegroup-rdk-oss-camera_append = "	\
                         webrtc \
 			media-session \
 			wireplumber \
+			mediastreamer \
 "
 
 RDEPENDS_packagegroup-rdk-oss-camera_append = "${@oe.utils.conditional("ENABLE_PIPEWIRE", "1", "", "mediastreamer", d)}"
