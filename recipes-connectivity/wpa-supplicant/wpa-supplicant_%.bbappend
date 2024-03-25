@@ -1,6 +1,6 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI_append_camera = " \
-        file://wpa_supplicant.service \
+        file://wpa_supplicant_camera.service \
         file://wpa_supplicant.conf \
 "
 SRC_URI_append_hybrid = " \
@@ -25,7 +25,7 @@ do_install_append () {
 }
 
 do_install_append_camera() {
-        install -D -m 0644 ${WORKDIR}/wpa_supplicant.service ${D}/lib/systemd/system/wpa_supplicant.service
+        install -D -m 0644 ${WORKDIR}/wpa_supplicant_camera.service ${D}/lib/systemd/system/wpa_supplicant.service
         install -D -m 0644 ${WORKDIR}/wpa_supplicant.conf ${D}/etc/wpa_supplicant.conf
 }
 do_install_append_hybrid() {
