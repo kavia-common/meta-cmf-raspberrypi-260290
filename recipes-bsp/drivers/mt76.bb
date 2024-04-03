@@ -16,16 +16,25 @@ SRC_URI_remove_aarch64_dunfell = " \
           git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
           file://mt76_makefile_change.patch \
           "
+
+SRC_URI_remove_extender_dunfell = " \
+          git://github.com/openwrt/mt76;branch=openwrt-19.07;protocol=https \
+          file://mt76_makefile_change.patch \
+          "
+
 SRC_URI_append_aarch64_dunfell = " git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https"
 SRC_URI_append_aarch64_dunfell = " file://mt76_compilation_errors_fix.patch"
 SRC_URI_append_aarch64_dunfell = " file://mt76_dunfell_64b_compilation_errors_fix.patch"
+
+SRC_URI_append_extender_dunfell = " git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https"
+SRC_URI_append_extender_dunfell = " file://mt76_compilation_errors_fix.patch"
+SRC_URI_append_extender_dunfell = " file://mt76_dunfell_64b_compilation_errors_fix.patch"
 
 #kirkstone 32b,64b have kernel 5.15.y 
 SRC_URI_append_kirkstone = " \
           git://github.com/openwrt/mt76;branch=openwrt-22.03;protocol=https \
           file://mt76_compilation_errors_fix.patch \
           "
-
 
 SRC_URI += " file://add_support_for_extra_interface.patch"
 SRCREV = "${AUTOREV}"

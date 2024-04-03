@@ -18,6 +18,10 @@ SRC_URI_append_extender = " \
                             file://rdkb-ext.cfg \
                             file://regdb.patch \
 "
+SRC_URI_append_extender_dunfell = " \
+                            file://added_mtk_wed_header.patch \
+                            file://mt76_compilation_errors_fix_5_10.patch \
+"
 SRC_URI_append_aarch64_broadband_dunfell = " \
                             file://added_mtk_wed_header.patch \
                             file://mt76_compilation_errors_fix_5_10.patch \ 
