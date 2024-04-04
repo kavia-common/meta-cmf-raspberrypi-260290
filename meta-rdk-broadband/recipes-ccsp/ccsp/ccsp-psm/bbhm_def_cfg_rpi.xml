@@ -1175,7 +1175,7 @@
 
   <Record name="dmsb.vlanmanager.ifcount" type="astr">1</Record>
 
-  <Record name="dmsb.vlanmanager.1.Enable" type="astr">FALSE</Record>
+  <Record name="dmsb.vlanmanager.1.VlanEnable" type="astr">TRUE</Record>
   <Record name="dmsb.vlanmanager.1.alias" type="astr">WANOE</Record>
   <Record name="dmsb.vlanmanager.1.name" type="astr">erouter0</Record>
   <Record name="dmsb.vlanmanager.1.lowerlayers" type="astr">Device.X_RDK_Ethernet.Link.1</Record>

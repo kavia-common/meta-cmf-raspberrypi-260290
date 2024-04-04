@@ -30,6 +30,7 @@ do_install_append () {
                 sed -e '/\$INTERFACE:18080/ s/^#*/echo "Removed server.pem references for R-pi"\n#/' -i ${D}${sysconfdir}/webgui.sh
 
 		install -m 755 ${WORKDIR}/CcspWebUI.sh ${D}${base_libdir}/rdk/
+                sed -i "s/\/bin\/sh \/etc\/webgui.sh/sleep 90 \n\t\/bin\/sh \/etc\/webgui.sh/g"  ${D}${base_libdir}/rdk/CcspWebUI.sh
 		install -m 644 ${WORKDIR}/CcspWebUI.service ${D}${systemd_unitdir}/system/
 
 		sed -i '/Security.X_COMCAST-COM_KeyPassphrase/a \

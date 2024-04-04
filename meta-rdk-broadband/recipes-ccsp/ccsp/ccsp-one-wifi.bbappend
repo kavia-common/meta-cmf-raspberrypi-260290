@@ -14,16 +14,19 @@ SRC_URI += " \
     file://checkwifi.sh \
     file://bridge_mode.sh \
     file://onewifi_pre_start.sh \
+    file://onewifi_post_start.sh \
 "
 do_install_append(){
     install -m 777 ${WORKDIR}/checkwifi.sh ${D}/usr/ccsp/wifi/
     install -m 777 ${WORKDIR}/bridge_mode.sh ${D}/usr/ccsp/wifi/
     install -m 777 ${WORKDIR}/onewifi_pre_start.sh ${D}/usr/ccsp/wifi/
+    install -m 777 ${WORKDIR}/onewifi_post_start.sh ${D}/usr/ccsp/wifi/
 }
 
 FILES_${PN} += " \
     ${prefix}/ccsp/wifi/checkwifi.sh \
     ${prefix}/ccsp/wifi/bridge_mode.sh \
     ${prefix}/ccsp/wifi/onewifi_pre_start.sh \
+    ${prefix}/ccsp/wifi/onewifi_post_start.sh \
     /usr/bin/wifi_events_consumer \
 "

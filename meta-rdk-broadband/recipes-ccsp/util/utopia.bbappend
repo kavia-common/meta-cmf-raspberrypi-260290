@@ -144,9 +144,6 @@ sed -i "s/if \[ \"\$MODEL_NUM\" = \"DPC3939B\" \] || \[ \"\$MODEL_NUM\" = \"DPC3
 
     sed -i '/sshd-start/a \
 \#TODO: Need to replaced once the sky version 2 code is available \
-sysevent set lan-start 0 \
-sysevent set bridge-stop 0 \
-sysevent set bridge_mode 0 \
 sysevent set dhcp_server-resync 0 \
 sysevent set ethwan-initialized 1 \
 syscfg set eth_wan_enabled true \
