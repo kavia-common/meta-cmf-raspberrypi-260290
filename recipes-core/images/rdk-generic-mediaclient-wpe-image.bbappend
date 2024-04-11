@@ -17,7 +17,7 @@ IMAGE_INSTALL_remove = " \
     wpe-webkit-init \
 "
 # Space is required for firmware upgrade
-IMAGE_ROOTFS_EXTRA_SPACE = "204800"
+IMAGE_ROOTFS_EXTRA_SPACE = "524288"
 
 ROOTFS_POSTPROCESS_COMMAND += "append_version; "
 
