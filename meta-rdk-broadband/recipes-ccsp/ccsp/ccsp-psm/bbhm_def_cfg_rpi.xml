@@ -1155,7 +1155,7 @@
 
 
   <Record name="eRT.com.cisco.spvtg.ccsp.webpa.Device.X_RDK_WebConfig.RfcEnable" type="astr">false</Record> 
-  <Record name="eRT.com.cisco.spvtg.ccsp.webpa.WebConfigRfcEnable" type="astr">false</Record>
+  <Record name="eRT.com.cisco.spvtg.ccsp.webpa.WebConfigRfcEnable" type="astr">true</Record>
   <!-- Ethernet interfaces of Raspberry Pi --> 
   <Record name="dmsb.ethagent.ethifcount" type="astr">1</Record> 
   <Record name="dmsb.ethagent.if.1.Name" type="astr">eth0</Record>
