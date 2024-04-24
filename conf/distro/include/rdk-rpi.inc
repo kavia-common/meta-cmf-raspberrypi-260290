@@ -206,6 +206,9 @@ DISTRO_FEATURES_append_broadband = " partner_default_ext"
 # RDKBDEV-755: Add Asterisk IP PBX voice HAL for TelcoVoiceManager
 DISTRO_FEATURES_append_broadband = " Asterisk"
 
+# RDKBDEV-2367: RA flag monitor utility support
+DISTRO_FEATURES_append_broadband = " ra_monitor_support"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack
