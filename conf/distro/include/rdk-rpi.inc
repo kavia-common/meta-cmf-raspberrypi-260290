@@ -156,6 +156,9 @@ DISTRO_FEATURES_append_broadband = " rdkb_inter_device_manager"
 DISTRO_FEATURES_append_broadband = " rdk_ledmanager"
 DISTRO_FEATURES_remove_aarch64 = " rdk_ledmanager"
 
+# Platform manager and LanManager
+DISTRO_FEATURES_append_broadband = " pm_lan_mgr"
+
 # Fix MeshAgent build errors
 DISTRO_FEATURES_append_broadband = " WanFailOverSupportEnable"
 
