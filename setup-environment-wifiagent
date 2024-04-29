@@ -56,3 +56,6 @@ echo 'DISTRO_FEATURES_remove = " rdkb_inter_device_manager"' >> ${BUILD_DIR}/con
 
 echo 'Appending DISTRO_FEATURES_remove = " rdk_ledmanager" to local.conf'
 echo 'DISTRO_FEATURES_remove = " rdk_ledmanager"' >> ${BUILD_DIR}/conf/local.conf
+
+echo 'Appending DISTRO_FEATURES_remove = " rdk_ledmanager" to local.conf'
+echo 'DISTRO_FEATURES_remove = " pm_lan_mgr"' >> ${BUILD_DIR}/conf/local.conf
