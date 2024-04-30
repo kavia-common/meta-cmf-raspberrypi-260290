@@ -581,7 +581,7 @@ $nat_enabled=1
 
 $firewall_enabled=1
 $firewall_level=Low
-$firewall_levelv6=Low
+$firewall_levelv6=High
 
 # Do not block rfc 1918 private addresses on the WAN side
 $block_rfc1918=0
