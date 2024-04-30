@@ -215,6 +215,9 @@ DISTRO_FEATURES_append_broadband = " dhcp_manager"
 # RDKBDEV-694: Adding Partner Default Ext
 DISTRO_FEATURES_append_broadband = " partner_default_ext"
 
+# RDKBDEV-755: Add Asterisk IP PBX voice HAL for TelcoVoiceManager
+DISTRO_FEATURES_append_broadband = " Asterisk"
+
 SESSIONMGR_WS_RPC_ENABLE = "1"
 
 #Enable voice stack

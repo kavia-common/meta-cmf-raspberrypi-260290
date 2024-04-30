@@ -16,6 +16,9 @@ IMAGE_INSTALL_append =" ${@bb.utils.contains('DISTRO_FEATURES', 'Opensync', ' mt
 #Beegol agent Support
 IMAGE_INSTALL_append =" ${@bb.utils.contains('DISTRO_FEATURES', 'beegol_agent', ' ba', '', d)}"
 
+#Asterisk Support
+IMAGE_INSTALL_append =" ${@bb.utils.contains('DISTRO_FEATURES', 'Asterisk', ' hal-voice-asterisk', '', d)}"
+
 require image-exclude-files.inc
 
 remove_unused_file() {
