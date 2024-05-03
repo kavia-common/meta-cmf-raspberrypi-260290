@@ -39,8 +39,6 @@ PACKAGECONFIG_append_hybrid = " mediaenginermf"
 
 PACKAGECONFIG_remove = "controlservice hdmicec remoteactionmapping \
                         securityagent opencdmi datacapture"
-# displayinfo is temporarily not supported for RPi until fixes are being in main branch
-PACKAGECONFIG_remove = "displayinfo"
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI_append = " \
