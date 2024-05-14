@@ -15,7 +15,7 @@ SRC_URI += "file://rdkshell_keymapping.json \
 
 do_install_append() {
     if ${@bb.utils.contains('MACHINE_FEATURES', 'vc4graphics', 'true', 'false', d)}; then
-        sed -i '/Environment="LD_PRELOAD=/ c\Environment="LD_PRELOAD=/usr/lib/libwesteros_gl.so.0"' ${D}${systemd_unitdir}/system/wpeframework.service
+        sed -i '/Environment=.*LD_PRELOAD=/ c\Environment="LD_PRELOAD=/usr/lib/libwesteros_gl.so.0"' ${D}${systemd_unitdir}/system/wpeframework.service
     fi
 
     install -d ${D}${systemd_unitdir}/system/wpeframework.service.d
