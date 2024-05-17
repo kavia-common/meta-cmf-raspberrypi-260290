@@ -11,7 +11,6 @@ LDFLAGS_remove = " \
     -lmoca_mgnt \
 "
 
-CFLAGS_remove = "-Werror"
 #Disabling the ppp manager conditional flag until the pppmanager functionality support in RPI
 CFLAGS_remove = " ${@bb.utils.contains('DISTRO_FEATURES', 'rdkb_xdsl_ppp_manager', '-DFEATURE_RDKB_XDSL_PPP_MANAGER', '', d)}"
 
