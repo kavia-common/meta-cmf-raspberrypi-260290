@@ -133,7 +133,6 @@ do_install_append() {
 
     sed -i '/log_capture_path.sh/a \
 mkdir -p \/nvram \
-rm -f \/nvram\/dnsmasq.leases \
 cp \/usr\/ccsp\/ccsp_msg.cfg \/tmp \
 touch \/tmp\/cp_subsys_ert \
 ln -s \/var\/spool\/cron\/crontabs \/ \
