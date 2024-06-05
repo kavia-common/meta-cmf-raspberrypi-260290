@@ -10,6 +10,8 @@ PREFERRED_VERSION_linux-libc-headers_client_dunfell = "5.10.%"
 PREFERRED_VERSION_linux-raspberrypi_ipclient_dunfell = "5.10.%"
 PREFERRED_VERSION_linux-libc-headers_ipclient_dunfell = "5.10.%"
 
+PREFERRED_VERSION_android-raspberrypi ?= "5.15.%"
+
 #preferred version for linux kirkstone build
 PREFERRED_VERSION_libnl_kirkstone ?= "3.5.0"
 PREFERRED_VERSION_jansson_kirkstone = "2.13.1"

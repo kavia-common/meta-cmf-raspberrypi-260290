@@ -15,6 +15,11 @@ BBMASK .= "|meta-cmf-raspberrypi/recipes-multimedia/mediastreamer/"
 # as meta-raspberrypi has the latest revision and it's checksum values
 BBMASK .= "|meta-cmf-raspberrypi/recipes-bsp/bootfiles/bcm2835-bootfiles.bbappend"
 
+# update kmod to version_29 in dunfell for ACK5_15
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'dunfell', ' |openembedded-core/meta/recipes-kernel/kmod/kmod_git.bb', '', d)}"
+
+BBMASK .= "${@bb.utils.contains('DISTRO_FEATURES', 'kirkstone', ' |meta-cmf-raspberrypi/recipes-kernel/kmod/kmod_29.bb', '', d)}"
+
 # mediaframework device components have not been opensourced yet.
 BBMASK_append_ipclient .= "|meta-cmf-raspberrypi/meta-rdk-video/recipes-extended/mediaframework/rmfgeneric_%.bbappend"
 
