@@ -19,6 +19,7 @@ S = "${WORKDIR}/git"
 
 CFLAGS_append = " \
                 "
+CFLAGS_append_extender_kirkstone =" -Wno-error=deprecated-declarations " 
 
 LDFLAGS_append = " \
     -lpthread \

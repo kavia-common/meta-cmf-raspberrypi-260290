@@ -10,7 +10,7 @@ IMAGE_ROOTFS_SIZE = "8192"
 IMAGE_INSTALL += " \
    packagegroup-core-boot \
    devmem2 \
-   lttng-tools \
+   ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "", "lttng-tools",  d)} \
    pptp-linux \
    rp-pppoe  \
    iputils \
@@ -29,19 +29,19 @@ IMAGE_INSTALL += " \
    nfs-utils \
    openssl \
    rpcbind \
-   python-core \
+   ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "", "python-core",  d)} \
    sg3-utils \
    squashfs-tools \
    valgrind \
    testfloat \
-   dhcp-server \
+   ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "", "dhcp-server",  d)} \
    iptables \
    rdk-logger \
    ${SYSTEMD_TOOLS} \
    php \
    libmcrypt \
    bzip2 \
-   nmap \
+   ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "", "nmap",  d)} \
    libpcap \
    tcpdump \
    ebtables \

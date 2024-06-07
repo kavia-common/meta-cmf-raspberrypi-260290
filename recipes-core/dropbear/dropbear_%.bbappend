@@ -1,5 +1,6 @@
 SRC_URI_remove = "file://verbose.patch"
 SRC_URI_remove = "file://revsshipv6.patch"
+SRC_URI_remove_extender_kirkstone = " file://ssh_telemetry_2020.patch"
 SYSTEMD_SERVICE_${PN}_remove_broadband = "dropbear.socket"
 
 do_configure_prepend_hybrid () {

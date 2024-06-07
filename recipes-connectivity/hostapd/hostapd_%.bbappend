@@ -23,7 +23,7 @@ SRC_URI_append = " 		 \
     file://hostapd_opensync.sh \
 "
 SRC_URI_append_extender = " \
-    file://nl80211-relax-bridge-setup.patch \
+    ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "", "file://nl80211-relax-bridge-setup.patch",  d)} \
     file://hostapd2.conf \
     file://hostapd3.conf \
     file://extender_hostapd_start.sh \
