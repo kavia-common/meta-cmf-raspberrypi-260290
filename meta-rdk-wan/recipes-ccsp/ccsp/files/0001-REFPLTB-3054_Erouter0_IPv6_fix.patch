@@ -1,0 +1,31 @@
+From 44b2786843039a06adeea254515b10a7bb143009 Mon Sep 17 00:00:00 2001
+From: P Heam Kumar <hkumar343@cable.comcast.com>
+Date: Tue, 11 Jun 2024 14:33:28 +0530
+Subject: [PATCH] REFPLTB-3054:Erouter0 is not getting IPv6 address.
+
+Reason for change: To fix IPv6 address allocation issue for RPI platform.
+Test Procedure:Flash and verify that IPv6 address is getting allocated to erouter0.
+Risks : None
+
+Signed-off-by: P Heam Kumar <hkumar343@cable.comcast.com>
+---
+ source/WanManager/wanmgr_sysevents.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/source/WanManager/wanmgr_sysevents.c b/source/WanManager/wanmgr_sysevents.c
+index 3194c59..a617c68 100644
+--- a/source/WanManager/wanmgr_sysevents.c
++++ b/source/WanManager/wanmgr_sysevents.c
+@@ -1075,7 +1075,9 @@ void WanMgr_Configure_accept_ra(DML_VIRTUAL_IFACE * pVirtIf, BOOL EnableRa)
+         v_secure_system("sysctl -w net.ipv6.conf.%s.accept_ra_defrtr=1",pVirtIf->Name);
+         v_secure_system("sysctl -w net.ipv6.conf.all.forwarding=1");
+         CcspTraceInfo(("%s %d IPv6 toggle after ra accept \n", __FUNCTION__, __LINE__));
++#if !defined (_PLATFORM_RASPBERRYPI_)
+         Force_IPv6_toggle(pVirtIf->Name); // Do a IPv6 toggle to send Router Solicit
++#endif
+     }
+ }
+ 
+-- 
+2.43.0
+
