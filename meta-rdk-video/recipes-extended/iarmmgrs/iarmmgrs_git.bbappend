@@ -5,7 +5,7 @@ INCLUDE_DIRS += "-I${S}/deepsleepmgr/include \
                  -I${S}/hal/include "
 
 CFLAGS += "-DENABLE_THERMAL_PROTECTION"
-CFLAGS +="-DENABLE_DEEP_SLEEP -DRDK_MFRLIB_NAME='${MFR_LIB}' -DUSE_MFR_FOR_SERIAL"
+CFLAGS +="-DENABLE_DEEP_SLEEP -DUSE_MFR_FOR_SERIAL"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd','-DENABLE_SD_NOTIFY', '',d)}"
 CFLAGS_remove = "-DENABLE_MFR_WIFI"
 LDFLAGS += "-liarmmgrs-deepsleep-hal ${MFR_LIB_NAME} -ldl"
@@ -14,6 +14,7 @@ LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd','-lsystemd', '',d)
 do_compile_append(){
     oe_runmake -B -C ${S}/deepsleepmgr/
     export RDK_PLATFORM_SOC=rpi
+    export CFLAGS="${CFLAGS} -DRDK_MFRLIB_NAME='${MFR_LIB}'"
     oe_runmake -B -C ${S}/mfr/
 }
 do_install_append() {

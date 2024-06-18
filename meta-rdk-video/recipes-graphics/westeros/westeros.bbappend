@@ -27,11 +27,17 @@ do_compile_prepend () {
 
 do_install_append () {
 
-    # install systemd services for auto start
-    if [ "${@bb.utils.contains("DISTRO_FEATURES", "systemd", "yes", "no", d)}" = "yes" ]; then
-        install -D -m 0644 ${S}/systemd/westeros.service ${D}${systemd_unitdir}/system/westeros.service
+     # westeros service is not required when RDK Shell is enabled
+    if [ "${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell', 'yes', 'no', d)}" = "yes" ]; then
+        rm -rf ${D}${systemd_unitdir}
     else
-        install -D -m 0755 ${S}/systemd/westeros.sysvinit ${D}${sysconfdir}/init.d/westeros
+        # install systemd services for auto start
+        if [ "${@bb.utils.contains("DISTRO_FEATURES", "systemd", "yes", "no", d)}" = "yes" ]; then
+            install -D -m 0644 ${S}/systemd/westeros.service ${D}${systemd_unitdir}/system/westeros.service
+            sed -i '/Compositor/ a After=lircd.service lircd.socket' ${D}${systemd_unitdir}/system/westeros.service
+        else
+            install -D -m 0755 ${S}/systemd/westeros.sysvinit ${D}${sysconfdir}/init.d/westeros
+        fi
     fi
     install -D -m 0755 ${S}/systemd/westeros-init ${D}${bindir}/westeros-init
 
@@ -42,15 +48,8 @@ do_install_append () {
     echo "XDG_RUNTIME_DIR=/run" >> ${D}${sysconfdir}/default/westeros-env
     echo "WAYLAND_DISPLAY=wayland-0" >> ${D}${sysconfdir}/default/westeros-env
 
-    if [ "${@bb.utils.contains("DISTRO_FEATURES", "systemd", "yes", "no", d)}" = "yes" ]; then
-        sed -i '/Compositor/ a After=lircd.service lircd.socket' ${D}${systemd_unitdir}/system/westeros.service
-    fi
     sed -i '/^exec/i MODULE=/usr/lib/libresolutionmodule.so.0.0.0' ${D}${bindir}/westeros-init
     sed -i 's/$RENDERER/$RENDERER --module $MODULE/g' ${D}${bindir}/westeros-init
-    # westeros service is not required when RDK Shell is enabled
-    if [ "${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell', 'yes', 'no', d)}" = "yes" ]; then
-        rm -rf ${D}${systemd_unitdir}
-    fi
 }
 
 do_install_append_rasberrypi4 () {

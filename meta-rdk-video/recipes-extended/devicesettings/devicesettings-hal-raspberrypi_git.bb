@@ -26,6 +26,7 @@ INCLUDE_DIRS = " \
 # far from ideal, but this is to workaround the current component Makefile
 
 CFLAGS += "-fPIC -D_REENTRANT -Wall ${INCLUDE_DIRS}"
+TARGET_CC_ARCH += "${LDFLAGS}"
 
 export DSHAL_API_MAJOR_VERSION = '0'
 export DSHAL_API_MINOR_VERSION = '0'

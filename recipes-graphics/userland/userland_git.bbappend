@@ -1,6 +1,8 @@
 SRC_URI_remove = "git://github.com/${SRCFORK}/userland.git;protocol=git;branch=${SRCBRANCH}"
 SRC_URI += "git://github.com/${SRCFORK}/userland.git;protocol=https;branch=${SRCBRANCH}"
 
+INSANE_SKIP:${PN}-dev = " staticdev"
+
 DEPENDS += "freetype"
 
 CFLAGS_append = "\

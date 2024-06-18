@@ -17,8 +17,8 @@ PREFERRED_VERSION_libnl_kirkstone ?= "3.5.0"
 PREFERRED_VERSION_jansson_kirkstone = "2.13.1"
 PREFERRED_VERSION_googletest_kirkstone = "1.11.%"
 PREFERRED_VERSION_net-snmp_kirkstone = "5.9.1"
-PREFERRED_VERSION_icu_kirkstone ?= "58.2"
-PREFERRED_VERSION_icu-native_kirkstone ?= "58.2"
+PREFERRED_VERSION_icu_kirkstone ?= "70.1"
+PREFERRED_VERSION_icu-native_kirkstone ?= "70.1"
 
 #preferred version for meson
 PREFERRED_VERSION_meson-native_kirkstone = "0.61.3"
