@@ -43,4 +43,5 @@ PACKAGECONFIG_remove = "controlservice hdmicec remoteactionmapping \
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI_append = " \
 file://0001-added-source-code-changes-for-systemservice-for-fwup.patch  \
+file://0002-added-source-code-change-for-DisplayInfo-WidthAndHeight.patch  \
 "
