@@ -126,3 +126,4 @@ BBMASK .= "|meta-cmf-raspberrypi/recipes-core/packagegroups/packagegroup-rdk-gst
 BBMASK .= "|meta-cmf/recipes-connectivity/bluetooth/bluetooth-mgr_git.bbappend"
 BBMASK .= "|meta-cmf/recipes-extended/asbluetoothrcu/asbluetoothrcu.bbappend"
 BBMASK .= "|meta-cmf/recipes-support/ca-certificates/ca-certificates_20160104.bbappend"
+BBMASK .= "|meta-cmf-raspberrypi/recipes-mac/AppArmor/apparmor_%.bbappend"
