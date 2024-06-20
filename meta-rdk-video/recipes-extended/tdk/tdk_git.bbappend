@@ -11,10 +11,11 @@ export MAX_NUM_TUNERS = "1"
 
 CXXFLAGS+="-DREFPL_RDKV"
 
-EXTRA_OEMAKE_remove = "--enable-client"
+EXTRA_OEMAKE_remove = " --enable-client"
+EXTRA_OECONF_append = " --disable-storagemanager"
 
 DEPENDS += "gst-plugins-rdk"
-DEPENDS_remove = "bluetooth-mgr"
+DEPENDS_remove = " bluetooth-mgr storagemanager "
 
 inherit pkgconfig
 
