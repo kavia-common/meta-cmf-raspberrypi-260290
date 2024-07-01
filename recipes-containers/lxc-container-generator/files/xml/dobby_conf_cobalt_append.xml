@@ -76,7 +76,12 @@
                                 <Source>/tmp/video</Source>
                                 <Destination>/tmp/video</Destination>
                                 <Options>bind,rw,nosuid,nodev,noexec</Options>
-                            </Entry>
+                        </Entry>
+                	<Entry type="dir">
+                    		<Source>/tmp/data/memcr</Source>
+                    		<Destination>/tmp/data/memcr</Destination>
+                    		<Options>rbind,nosuid,nodev,rw</Options>
+               	 	</Entry>
                 </MountPoints>
         </Rootfs>
     </LxcConfig>
