@@ -1,8 +1,5 @@
-FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
-
-SRC_URI += "file://memcr.service.in"
-
 do_install_append() {
-install -d ${D}${systemd_system_unitdir}
-install -m 0644 ${WORKDIR}/memcr.service.in ${D}${systemd_system_unitdir}/memcr.service
+ if [ -f ${D}${systemd_unitdir}/system/memcr.service ];then
+        sed -i '/Environment=DUMPSDIR=/c\Environment=DUMPSDIR=/tmp/data/memcr' ${D}${systemd_unitdir}/system/memcr.service
+ fi
 }
