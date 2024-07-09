@@ -10,7 +10,7 @@ if [ "$partition_check_name" = "/dev/mmcblk0p2" ];
 then
         if [ `fdisk -l | grep -c "CHS"`  == "1" ]; then
 		bank1_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f5 | tail -1`
-		elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c "dunfell"` != "0"  ]; then
+		elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c -E "dunfell|kirkstone"` != "0"  ]; then
 		 bank1_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f3 | tail -1`
         else
 		bank1_partition=`fdisk /dev/mmcblk0 -ul | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f3 | tail -1`
@@ -30,7 +30,7 @@ then
 if [ `fdisk -l | grep -c "CHS"` == "1" ]; then
         echo -e "\nn\np\n3\n$((bank1_start))\n$((bank1_end))\np\nw" | fdisk /dev/mmcblk0
         storage_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f5 | tail -1`
-elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c "dunfell"`  != "0" ]; then
+elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c -E "dunfell|kirkstone"`  != "0" ]; then
        	echo -e "\nn\np\n3\n$((bank1_start))\n$((bank1_end))\np\nw" | fdisk /dev/mmcblk0
         storage_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f3 | tail -1`
 else		
@@ -42,7 +42,7 @@ else
         storage_start=$((storage_partition+storage_offset))
         storage_end=$((storage_start+size_offset))
         echo "Creating Storage partition mmc0blkp4..."
-	if [ `cat /version.txt | grep -c "dunfell"` != "0" ]; then
+	if [ `cat /version.txt | grep -c -E "dunfell|kirkstone"` != "0" ]; then
 		echo -e "\nn\np\n$((storage_start))\n$((storage_end))\np\nw" | fdisk /dev/mmcblk0
 	 else
                 echo -e "\nu\nn\np\n$((storage_start))\n$((storage_end))\np\nw" | fdisk /dev/mmcblk0
@@ -57,7 +57,7 @@ else
 	if [ `fdisk -l | grep -c "CHS"`   == "1"  ]; then
 	
 	storage_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f5 | tail -1`
-	elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c "dunfell"`  != "0" ]; then
+	elif [ `fdisk -l | grep -c "CHS"` == "0" ] && [ `cat /version.txt | grep -c -E "dunfell|kirkstone"`  != "0" ]; then
 	 
 	storage_partition=`fdisk /dev/mmcblk0 -l | grep mmcblk0p* | tail -2 | tr -s ' ' | cut -d ' ' -f3 | tail -1`
      else	
@@ -68,7 +68,7 @@ else
         storage_start=$((storage_partition+storage_offset))
         storage_end=$((storage_start+size_offset))
         echo "Creating Storage partition mmc0blkp4..."
-	if [ `cat /version.txt | grep -c "dunfell"`  != "0" ]; then
+	if [ `cat /version.txt | grep -c -E "dunfell|kirkstone"`  != "0" ]; then
             echo -e "\nn\np\n$((storage_start))\n$((storage_end))\np\nw" | fdisk /dev/mmcblk0
 	else
             echo -e "\nu\nn\np\n$((storage_start))\n$((storage_end))\np\nw" | fdisk /dev/mmcblk0
