@@ -150,6 +150,7 @@ syscfg set eth_wan_enabled true \
 syscfg commit \
 # Creating the symbolic link of \/etc\/dibbler in \/tmp directory for dibbler-client \
 ln -s \/etc\/dibbler \/tmp \
+rm -f \/etc\/dibbler\/server.pid \
 #To avoid sigsegv crash with dibbler-client \
 touch \/etc\/dibbler\/radvd.conf \
 echo 1 > \/proc\/sys\/net\/ipv4\/ip_forward ' ${D}${sysconfdir}/utopia/utopia_init.sh
