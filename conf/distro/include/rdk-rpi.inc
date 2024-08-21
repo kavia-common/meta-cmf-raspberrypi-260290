@@ -37,9 +37,6 @@ PREFERRED_PROVIDER_virtual/mfrfwlib ?= "fwupgrade-lib"
 VIRTUAL-RUNTIME_mfrlib = "mfrlibs-rpi"
 VIRTUAL-RUNTIME_dtcpmgr = ""
 
-#Enable Thunder4
-DISTRO_FEATURES_append = " wpe_r4"
-
 DISTRO_FEATURES_append = " streamfs"
 
 DISTRO_FEATURES_append = " cobalt-plugin"
