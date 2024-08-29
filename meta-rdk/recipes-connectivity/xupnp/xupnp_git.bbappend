@@ -9,6 +9,5 @@ do_install_append_hybrid() {
         install -m 0644 ${S}/conf/systemd/channel-map.service ${D}${systemd_unitdir}/system/channel-map.service
         install -m 0644 ${S}/conf/systemd/tune-ready.service ${D}${systemd_unitdir}/system/tune-ready.service
 }
-DISTRO_FEATURES_remove = " xcal_device"
 
 SYSTEMD_SERVICE_${PN}_append_hybrid = " channel-map.service tune-ready.service"
