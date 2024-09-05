@@ -13,8 +13,9 @@ CXXFLAGS+="-DREFPL_RDKV"
 
 EXTRA_OEMAKE_remove = " --enable-client"
 EXTRA_OECONF_append = " --disable-storagemanager"
+EXTRA_OECONF_append = " --disable-mediautils"
 
-DEPENDS += "gst-plugins-rdk"
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', ' ', ' gst-plugins-rdk ', d)}"
 DEPENDS_remove = " bluetooth-mgr storagemanager "
 
 inherit pkgconfig
