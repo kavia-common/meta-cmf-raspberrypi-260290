@@ -7,7 +7,7 @@ SRC_URI += " \
 "
 
 do_install_append() {
-        install_lxc_config secure dobby_conf_htmlapip_append.xml
+        install_lxc_config secure dobby_conf_htmlapp_append.xml
         install_lxc_config secure dobby_conf_lightningapp_append.xml
         install_lxc_config secure dobby_conf_cobalt_append.xml
 }
