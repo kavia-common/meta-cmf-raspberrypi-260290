@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://../../LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 PROVIDES = "hal-fwupgrade"
 RPROVIDES_${PN} = "hal-fwupgrade"
 
-DEPENDS += "halinterface"
+DEPENDS += "rdkb-halif-fwupgrade"
 SRC_URI = "${CMF_GIT_ROOT}/rdkb/devices/raspberrypi/hal;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=fwupgradehal"
 
 SRCREV_fwupgradehal = "${AUTOREV}"
