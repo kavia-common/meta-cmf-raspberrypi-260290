@@ -300,7 +300,7 @@ mount /dev/mmcblk0p1 /extblock/bank0_linux
 #--------------------------------------------------------------------------------------------------
 
 mount -o loop,offset=$linux_offset $file /extblock/linux_data
-cp -R /extblock/linux_data/* /extblock/linux_backup_data/
+cp -a /extblock/linux_data/* /extblock/linux_backup_data/
 umount /extblock/linux_data
 rm -rf /extblock/linux_data
 
@@ -311,7 +311,7 @@ rm -rf /extblock/linux_data
 
 mount -o loop,offset=$rootfs_offset $file /extblock/rootfs_data
 
-cp -R /extblock/rootfs_data/* /extblock/rootfs_backup_data
+cp -a /extblock/rootfs_data/* /extblock/rootfs_backup_data
 umount /extblock/rootfs_data
 rm -rf /extblock/rootfs_data
 
@@ -337,7 +337,7 @@ mount /dev/mmcblk0p2 /extblock/bank0_rootfs
 passiveBank=/dev/mmcblk0p2;
 
 rm -rf /extblock/data_bkup_linux_bank0/*
-cp -R /extblock/linux_backup_data/* /extblock/data_bkup_linux_bank0/
+cp -a /extblock/linux_backup_data/* /extblock/data_bkup_linux_bank0/
 
 #remove the existing linux data backup of bank0 from storage area
 
@@ -345,12 +345,12 @@ rm -rf /extblock/data_bkup_linux_bank1/*
 
 #copy the new image linux data to storage area as bank0 linux back up
 
-cp -R /extblock/bank0_linux/* /extblock/data_bkup_linux_bank1
+cp -a /extblock/bank0_linux/* /extblock/data_bkup_linux_bank1
 
 rm -rf /extblock/bank0_linux/*
 
 #Only one linux partition for both banks. So copy the latest linux image content to bank0 linux FAT partition
-cp -R /extblock/linux_backup_data/* /extblock/bank0_linux
+cp -a /extblock/linux_backup_data/* /extblock/bank0_linux
 
 # change cmdline.txt for bank0 linux to partition p2 or mmcblk0p2 which has to be active bank after reboor
 sed -i -e "s|${activeBank}|${passiveBank}|g" /extblock/bank0_linux/cmdline.txt
@@ -358,7 +358,7 @@ sed -i -e "s|${activeBank}|${passiveBank}|g" /extblock/bank0_linux/cmdline.txt
 rm -rf /extblock/bank0_rootfs/*
 
 #Copy the new image rootfs content to bank0 rootfs 
-cp -R /extblock/rootfs_backup_data/* /extblock/bank0_rootfs
+cp -a /extblock/rootfs_backup_data/* /extblock/bank0_rootfs
 
 umount /extblock/bank0_rootfs
 
@@ -384,21 +384,21 @@ rm -rf /extblock/data_bkup_linux_bank0/*
 
 if [ "$Notempty" = "1" ];
 then
-    cp -R /extblock/bank0_linux/* /extblock/data_bkup_linux_bank0
+    cp -a /extblock/bank0_linux/* /extblock/data_bkup_linux_bank0
 fi
 
 rm -rf /extblock/bank0_linux/*
 
 rm -rf /extblock/data_bkup_linux_bank1/*
 
-cp -R /extblock/linux_backup_data/* /extblock/data_bkup_linux_bank1/
+cp -a /extblock/linux_backup_data/* /extblock/data_bkup_linux_bank1/
 
 mount $bank1_partition_name /extblock/bank1_rootfs
 
 passiveBank=$bank1_partition_name;
 
 #Only one linux partition for both banks. So copy the latest linux image content to bank0 linux FAT partition
-cp -R /extblock/linux_backup_data/* /extblock/bank0_linux
+cp -a /extblock/linux_backup_data/* /extblock/bank0_linux
 
 # change cmdline.txt for bank0 linux to partition p3 or mmcblk0p3 which has to be active bank after reboot
 sed -i -e "s|${activeBank}|${passiveBank}|g" /extblock/bank0_linux/cmdline.txt
@@ -406,7 +406,7 @@ sed -i -e "s|${activeBank}|${passiveBank}|g" /extblock/bank0_linux/cmdline.txt
 rm -rf /extblock/bank1_rootfs/*
 
 #Copy the new image rootfs content to bank1 rootfs 
-cp -R /extblock/rootfs_backup_data/* /extblock/bank1_rootfs/
+cp -a /extblock/rootfs_backup_data/* /extblock/bank1_rootfs/
 
 umount /extblock/bank1_rootfs
 
