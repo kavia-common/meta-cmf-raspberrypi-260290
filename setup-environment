@@ -159,3 +159,9 @@ if [ "${RDK_ENABLE_REFERENCE_IMAGE}" = "y" ]; then
         echo "export RDK_ENABLE_REFERENCE_IMAGE = \"y\"" >> conf/local.conf
     fi
 fi
+
+if [ "${_RDK_FLAVOR}" = "rdkb" ]; then
+    if [  -e "${TOP_DIR}/meta-cmf-broadband/setup-environment" ]; then
+        source $TOP_DIR/meta-cmf-broadband/setup-environment
+    fi
+fi
