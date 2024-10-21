@@ -120,7 +120,6 @@ do_install_append_class-target () {
     sed -i "s/wan-initialized.target/multi-user.target/g" ${D}${systemd_unitdir}/system/rfc.service
 
     #Remove pre execution script validation from Psm service
-    sed -i "/utopiaInitCheck.sh/d" ${D}${systemd_unitdir}/system/PsmSsp.service
     sed -i "/log_psm.db.sh/d" ${D}${systemd_unitdir}/system/PsmSsp.service
 
     sed -i "/device.properties/a ExecStartPre=/bin/sh -c '(/usr/ccsp/utopiaInitCheck.sh)'"  ${D}${systemd_unitdir}/system/CcspPandMSsp.service
