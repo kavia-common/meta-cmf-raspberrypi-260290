@@ -20,12 +20,15 @@
 sleep 30
 ### Temp fix for brlan0 issue
 
+. /etc/device.properties
+
 while [ 1 ]
 do
 LanMode=`dmcli eRT getv Device.X_CISCO_COM_DeviceControl.LanManagementEntry.1.LanMode | grep value | cut -d ':' -f3 | cut -d ' ' -f2 | tr -d '\n'`
 if [ "$LanMode" = "router" ]; then	
 brlan0_status=`ifconfig | grep brlan0 | wc -l`
 brlan0_ip=`ifconfig brlan0 | grep "inet addr" | cut -d ':' -f2 | cut -d ' ' -f1  | wc -l`
+if [ "$OneWiFiEnabled" != "true" ]; then
 Interface_2g=`cat /nvram/hostapd0.conf  | grep interface= | cut -d '=' -f2 | head -n1`
 Interface_5g=`cat /nvram/hostapd1.conf  | grep interface= | cut -d '=' -f2 | head -n1`
 brlan0_2g=`brctl show brlan0 | grep $Interface_2g | wc -l`
@@ -36,6 +39,7 @@ if [ $brlan0_status = 0 ] || [ $brlan0_ip = 0 ] || [ $brlan0_2g = 0 ] || [ $brla
       ifconfig brlan0 $gateway_ip.1 up
       brctl addif brlan0 $Interface_2g
       brctl addif brlan0 $Interface_5g
+fi
 fi
 fi
 sleep 10
