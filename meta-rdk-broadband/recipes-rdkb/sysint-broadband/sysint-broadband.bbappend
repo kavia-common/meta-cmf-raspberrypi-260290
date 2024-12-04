@@ -35,6 +35,8 @@ do_install_append() {
     #For rfc Support
     sed -i '/DEVICE_TYPE/c\DEVICE_TYPE=broadband' ${D}${sysconfdir}/device.properties
     sed -i '/LOG_PATH/c\LOG_PATH=/rdklogs/logs/' ${D}${sysconfdir}/device.properties
+    sed -i '/PROCESS_RESTART_LOG/c\PROCESS_RESTART_LOG=/rdklogs/logs/systemd_processRestart.log' ${D}${sysconfdir}/device.properties
+
     #Erouter0 info
     sed -i "/f11/c\       mac=\`ifconfig \$WANINTERFACE | grep HWaddr | cut -d \" \" -f7\`" ${D}${base_libdir}/rdk/utils.sh
     sed -i '/Device.X_CISCO_COM_CableModem.MACAddress/{n;s/.*/    elif [ "$BOX_TYPE" = "XF3" ]; then/}' ${D}${base_libdir}/rdk/utils.sh
