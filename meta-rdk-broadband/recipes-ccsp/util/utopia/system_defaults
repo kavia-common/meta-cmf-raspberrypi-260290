@@ -1114,3 +1114,5 @@ $cloud_capable_flag=1
 #TR069support
 $EnableTR69Binary=true
 
+#Default Value for CPU Memory Fragmentation Interval
+$CpuMemFrag_Interval=4
