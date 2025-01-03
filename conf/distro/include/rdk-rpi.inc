@@ -19,6 +19,7 @@ PREFERRED_VERSION_googletest_kirkstone = "1.11.%"
 PREFERRED_VERSION_net-snmp_kirkstone = "5.9.1"
 PREFERRED_VERSION_icu_kirkstone ?= "70.1"
 PREFERRED_VERSION_icu-native_kirkstone ?= "70.1"
+PREFERRED_VERSION_nmap_kirkstone = "7.80"
 
 #preferred version for meson
 PREFERRED_VERSION_meson-native_kirkstone = "0.61.3"
