@@ -82,5 +82,8 @@ fi
 ETH_INTERFACE=`ifconfig eth1 | grep eth1 | wc -l`                               
 if [ $ETH_INTERFACE == 1 ] ; then
       ifconfig eth1 up
-      brctl addif brlan0 eth1
+      brctl_eth1_interface=`brctl show brlan0 | grep eth1 | wc -l`
+      if [ $brctl_eth1_interface == 0 ] ; then
+            brctl addif brlan0 eth1
+      fi
 fi   
