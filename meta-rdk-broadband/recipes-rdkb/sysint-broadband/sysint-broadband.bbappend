@@ -98,7 +98,7 @@ do_install_append() {
     echo "PART_SIZE_OFFSET=4194304" >> ${D}${sysconfdir}/device.properties
 
     #Webpa ServerURL
-    echo "SERVERURL=http://webpa.rdkcentral.com:8080" >> ${D}${sysconfdir}/device.properties
+    echo "SERVERURL=https://webpa.rdkcentral.com:8080" >> ${D}${sysconfdir}/device.properties
 
     #Remote Management Support
     install -m 0755 ${S}/devicerpi/lib/rdk/run_rm_key.sh   ${D}${base_libdir}/rdk 	
