@@ -64,5 +64,8 @@ sed -i "/^bssid=/c\bssid=$NEW_MAC" /nvram/hostapd3.conf
 
 /usr/sbin/hostapd -g /var/run/hostapd/global -B -P /var/run/hostapd-global.pid
 
+#workaround fix:following script is executed to make bhual-sta-50 as primary backhaul
+/usr/hostapd/make_bhaul_50_primary.sh &
+
 #Workaround fix: following script is invoked as interim arrangement till hardware incapability is addressed
 /usr/hostapd/make_homeap_primary.sh &
