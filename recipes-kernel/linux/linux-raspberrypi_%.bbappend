@@ -12,6 +12,9 @@ SRC_URI_append_broadband = " \
                              file://netfilter.cfg  \
                              ${@bb.utils.contains('DISTRO_FEATURES', 'cellular_hybrid_support', ' file://rdkb-usb.cfg', '', d)} \
                              ${@bb.utils.contains('DISTRO_FEATURES', 'cellular_hybrid_support', ' file://cellular_remove_unused_modules.cfg', 'file://remove_unused_modules.cfg', d)} \
+                             file://0001-BSS-Tx-Action-frame-support-RPI.patch \
+                             file://0002-MAC-ACL-support-for-RPI.patch \
+                             file://0003-Modified-the-code-to-support-sending-all-kind-of-act.patch \
 "
 SRC_URI_append_extender = " file://remove_unused_modules.cfg"
 SRC_URI_append_extender = " \
