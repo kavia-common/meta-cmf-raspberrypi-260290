@@ -229,3 +229,6 @@ DISTRO_FEATURES_remove_onewifi = " easymesh-controller"
 
 #Enable wps support
 DISTRO_FEATURES_append = " wps_support"
+
+#Enable resource optimization
+DISTRO_FEATURES_append = " resource_optimization"
