@@ -35,13 +35,13 @@ SRC_URI_append = " file://0001-DBusLoop-SSL_state-TLS_ST_OK.patch;apply=no"
 
 do_rpi_patches () {
     cd ${S}
-    if [ ! -e patch_applied ]; then
+    if [ ! -e rpi_patch_applied ]; then
         bbnote "Patching 0001-DBusLoop-SSL_state-TLS_ST_OK.patch"
         patch -p1 < ${WORKDIR}/0001-DBusLoop-SSL_state-TLS_ST_OK.patch
-        touch patch_applied
+        touch rpi_patch_applied
     fi
 }
-addtask rpi_patches after do_unpack before do_configure
+addtask rpi_patches after do_ccspcommonlibrary_patches before do_configure
 
 do_configure_prepend_aarch64() {
 	sed -e '/len/ s/^\/*/\/\//' -i ${S}/source/ccsp/components/common/DataModel/dml/components/DslhObjRecord/dslh_objro_access.c
