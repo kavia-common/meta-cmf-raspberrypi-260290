@@ -41,7 +41,7 @@ do_rpi_patches () {
         touch rpi_patch_applied
     fi
 }
-addtask rpi_patches after do_ccspcommonlibrary_patches before do_configure
+addtask rpi_patches after do_unpack before do_configure
 
 do_configure_prepend_aarch64() {
 	sed -e '/len/ s/^\/*/\/\//' -i ${S}/source/ccsp/components/common/DataModel/dml/components/DslhObjRecord/dslh_objro_access.c
