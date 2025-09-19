@@ -8,15 +8,14 @@ Change-Id: Idaae3038a352e94d1f2810a8d73b7f77c8e47309
  wifi_hal.h | 91 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
  1 file changed, 91 insertions(+)
 
-diff --git a/wifi_hal.h b/wifi_hal.h
-index 579418e..d284af4 100644
---- a/wifi_hal.h
-+++ b/wifi_hal.h
-@@ -110,4 +110,95 @@
+diff --git a/include/wifi_hal.h b/include/wifi_hal.h
+index a04b680..cd00a41 100644
+--- a/include/wifi_hal.h
++++ b/include/wifi_hal.h
+@@ -115,4 +115,93 @@
  * APIs to be deprecated. Not add new function or structure!
  */
  #include "wifi_hal_deprecated.h"
-+
 +/* DRAFT FOR CLIENT API */
 +
 +
@@ -106,8 +105,4 @@ index 579418e..d284af4 100644
 +
 +INT wifi_setApChannel(INT radioIndex, ULONG channel);        //RDKB  //AP only
 +
-+
  #endif
--- 
-2.28.0
-
