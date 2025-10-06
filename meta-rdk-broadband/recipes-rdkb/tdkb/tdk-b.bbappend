@@ -7,7 +7,7 @@ SRCREV_tdkbraspberrypi = "${AUTOREV}"
 do_fetch[vardeps] += "SRCREV_tdkbraspberrypi"
 SRCREV_FORMAT = "tdk_tdkbraspberrypi"
 
-DEPENDS_append = " mesh-agent "
+DEPENDS_append = " mesh-agent halinterface "
 
 do_install_append () {
     install -d ${D}${tdkdir}
