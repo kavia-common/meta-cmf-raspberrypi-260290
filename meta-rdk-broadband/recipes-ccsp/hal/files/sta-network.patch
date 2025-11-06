@@ -9,10 +9,10 @@ Change-Id: Idaae3038a352e94d1f2810a8d73b7f77c8e47309
  1 file changed, 91 insertions(+)
 
 diff --git a/include/wifi_hal.h b/include/wifi_hal.h
-index a04b680..cd00a41 100644
+index 7906f42..e11084f 100644
 --- a/include/wifi_hal.h
 +++ b/include/wifi_hal.h
-@@ -115,4 +115,93 @@
+@@ -117,5 +117,93 @@
  * APIs to be deprecated. Not add new function or structure!
  */
  #include "wifi_hal_deprecated.h"
@@ -104,5 +104,5 @@ index a04b680..cd00a41 100644
 +INT wifi_getApChannel(INT radioIndex,ULONG *output_ulong);   //RDKB
 +
 +INT wifi_setApChannel(INT radioIndex, ULONG channel);        //RDKB  //AP only
-+
+
  #endif
