@@ -1,6 +1,6 @@
 EXTRA_OECONF_append = " --enable-ert --enable-platform"
 
-SRC_URI_append = " ${CMF_GITHUB_ROOT}/tdk-broadband-raspberrypi;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MAIN_BRANCH};name=tdkbraspberrypi"
+SRC_URI_append = " ${CMF_GITHUB_ROOT}/tdk-broadband-raspberrypi;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MAIN_BRANCH};name=tdkbraspberrypi;destsuffix=git/platform/raspberrypi"
 SRCREV_tdkbraspberrypi = "${AUTOREV}"
 do_fetch[vardeps] += "SRCREV_tdkbraspberrypi"
 SRCREV_FORMAT = "tdk_tdkbraspberrypi"
