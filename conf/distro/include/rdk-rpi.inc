@@ -233,3 +233,6 @@ DISTRO_FEATURES_append = " wps_support"
 
 #Enable resource optimization
 DISTRO_FEATURES_append = " resource_optimization"
+
+#Disable rdm-agent for reference platform
+#DISTRO_FEATURES_append = "RDM"
